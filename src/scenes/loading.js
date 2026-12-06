@@ -71,8 +71,6 @@ export default class Loading extends BaseScene {
   }
 
   preload() {
-    this.load.script('webfont', 'https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js')
-
     this.load.audio('simpleTheme', 'assets/audio/simpleTheme.ogg')
     this.load.audio('complexTheme', 'assets/audio/complexTheme.ogg')
 
@@ -91,15 +89,11 @@ export default class Loading extends BaseScene {
     const simpleTheme = this.sound.add('simpleTheme', { loop: true })
     simpleTheme.play()
 
-    WebFont.load({
-      google: {
-        families: ['Cabin', 'Press Start 2P']
-      },
-      active: () => {
-        // Finish "loading" here instead of load.on('complete')
-        // because this takes a little bit longer.
-        this.loading = false
-      },
+    Promise.all([
+      document.fonts.load("12px 'Cabin'"),
+      document.fonts.load("20px 'Press Start 2P'"),
+    ]).then(() => {
+      this.loading = false
     })
   }
 

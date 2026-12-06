@@ -15,3 +15,7 @@ This game was built for the [Github Game Off 2018](https://itch.io/jam/game-off-
 [Play the initial release](https://christopherbot.itch.io/ouro) :seedling:
 
 Ouro was chosen as one of the Game Off [staff picks!](https://github.blog/2018-12-22-game-off-2018-highlights/#ouro) :star:
+
+## Open Web Arcade build
+
+`dist/` is the static build that Open Web Arcade hosts at https://openwebarcade.com/games/ouro (`yarn build` with `NODE_OPTIONS=--openssl-legacy-provider`). Changes from upstream: the Google WebFont loader is replaced by self-hosted Cabin and Press Start 2P (both SIL OFL 1.1, licences in `assets/fonts/`), so the build makes no third-party request. Ouro is by Chris Bot (MIT, see `LICENSE`); upstream is https://github.com/christopherbot/ouro.
